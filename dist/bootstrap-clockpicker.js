@@ -5,6 +5,15 @@
  */
 
 ;(function(){
+	// DealerWeb-Fork (jQuery-4-Kompatibilitaet): lokaler Ersatz fuer die in jQuery 4
+	// entfernte proxy-Hilfsfunktion (Funktion-zuerst-Form, inkl. Partial-Args)
+	var dwProxy = function(fn, context){
+		var args = Array.prototype.slice.call(arguments, 2);
+		return function(){
+			return fn.apply(context, args.concat(Array.prototype.slice.call(arguments)));
+		};
+	};
+
 	var $ = window.jQuery,
 		$win = $(window),
 		$doc = $(document),
@@ -162,7 +171,7 @@
 		if (! options.autoclose) {
 			// If autoclose is not setted, append a button
 			$('<button type="button" class="btn btn-sm btn-default btn-block clockpicker-button">' + options.donetext + '</button>')
-				.click($.proxy(this.done, this))
+				.click(dwProxy(this.done, this))
 				.appendTo(popover);
 		}
 
@@ -173,12 +182,12 @@
 		popover.addClass(options.placement);
 		popover.addClass('clockpicker-align-' + options.align);
 
-		this.spanHours.click($.proxy(this.toggleView, this, 'hours'));
-		this.spanMinutes.click($.proxy(this.toggleView, this, 'minutes'));
+		this.spanHours.click(dwProxy(this.toggleView, this, 'hours'));
+		this.spanMinutes.click(dwProxy(this.toggleView, this, 'minutes'));
 
 		// Show or toggle
-		input.on('focus.clockpicker click.clockpicker', $.proxy(this.show, this));
-		addon.on('click.clockpicker', $.proxy(this.toggle, this));
+		input.on('focus.clockpicker click.clockpicker', dwProxy(this.show, this));
+		addon.on('click.clockpicker', dwProxy(this.toggle, this));
 
 		// Build ticks
 		var tickTpl = $('<div class="clockpicker-tick"></div>'),
@@ -628,7 +637,7 @@
 				// Do not vibrate too frequently
 				if (! this.vibrateTimer) {
 					navigator[vibrate](10);
-					this.vibrateTimer = setTimeout($.proxy(function(){
+					this.vibrateTimer = setTimeout(dwProxy(function(){
 						this.vibrateTimer = null;
 					}, this), 100);
 				}
