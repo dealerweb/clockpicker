@@ -4,7 +4,17 @@
  * Licensed under MIT (https://github.com/weareoutman/clockpicker/blob/gh-pages/LICENSE)
  */
 
-;(function(){
+;(function(factory){
+	// DealerWeb-Fork: UMD statt globalem Zugriff - jQuery kommt als Modul (AMD/CommonJS/Bundler),
+	// das window-Global bleibt nur als Fallback fuer klassisches <script>-Laden
+	if (typeof define === 'function' && define.amd) {
+		define(['jquery'], factory);
+	} else if (typeof module === 'object' && module.exports) {
+		factory(require('jquery'));
+	} else {
+		factory(window.jQuery);
+	}
+}(function($){
 	// DealerWeb-Fork (jQuery-4-Kompatibilitaet): lokaler Ersatz fuer die in jQuery 4
 	// entfernte proxy-Hilfsfunktion (Funktion-zuerst-Form, inkl. Partial-Args)
 	var dwProxy = function(fn, context){
@@ -14,8 +24,7 @@
 		};
 	};
 
-	var $ = window.jQuery,
-		$win = $(window),
+	var $win = $(window),
 		$doc = $(document),
 		$body;
 
@@ -735,4 +744,4 @@
 			}
 		});
 	};
-}());
+}));

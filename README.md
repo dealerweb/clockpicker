@@ -6,6 +6,7 @@ nicht mit **jQuery 4** kompatibel.
 
 ## Änderungen gegenüber Upstream 0.0.7
 
+- **UMD-Wrapper** (0.0.9): jQuery kommt als Modul (AMD/CommonJS/Bundler) statt zwingend über `window.jQuery`; das window-Global bleibt Fallback für klassisches `<script>`-Laden.
 - **jQuery-4-Kompatibilität:** je 6 Verwendungen von `$.proxy()` (in jQuery 4.0 entfernt)
   in BEIDEN Varianten (`dist/jquery-clockpicker.js` + `dist/bootstrap-clockpicker.js`) durch
   eine lokale, verhaltensgleiche Hilfsfunktion ersetzt.
@@ -17,7 +18,7 @@ nicht mit **jQuery 4** kompatibel.
 ## Installation
 
 ```bash
-npm install github:dealerweb/clockpicker#v0.0.8
+npm install github:dealerweb/clockpicker#v0.0.9
 ```
 
 ## Lizenz
